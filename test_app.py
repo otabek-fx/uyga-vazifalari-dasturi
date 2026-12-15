@@ -28,13 +28,13 @@ class TestUygaVazifalarDB(unittest.TestCase):
                 for info in conn.execute("PRAGMA table_info(vazifalar)").fetchall()
             ]
         self.assertIsNotNone(row)
-        self.assertEqual(columns, ["id", "fan", "vazifa", "malumot", "bajarilldi"])
+        self.assertEqual(columns, ["id", "fan", "vazifa", "muddat", "bajarildi"])
 
     def test_crud_operations(self) -> None:
         task_id = db.vazifa_qushish(
             vazifa="12-mashqni yechish",
             fan="Matematika",
-            malumot="Darslik 45-bet",
+            muddat="2026-12-20",
             db_path=self.db_path,
         )
         self.assertEqual(task_id, 1)
@@ -43,8 +43,8 @@ class TestUygaVazifalarDB(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["fan"], "Matematika")
         self.assertEqual(rows[0]["vazifa"], "12-mashqni yechish")
-        self.assertEqual(rows[0]["malumot"], "Darslik 45-bet")
-        self.assertEqual(rows[0]["bajarilldi"], 0)
+        self.assertEqual(rows[0]["muddat"], "2026-12-20")
+        self.assertEqual(rows[0]["bajarildi"], 0)
 
         self.assertEqual(
             db.vazifani_bajarildi_belgilash(task_id, db_path=self.db_path),
@@ -60,7 +60,7 @@ class TestUygaVazifalarDB(unittest.TestCase):
         )
 
         rows_after = db.vazifalar_ruyxati(db_path=self.db_path)
-        self.assertEqual(rows_after[0]["bajarilldi"], 1)
+        self.assertEqual(rows_after[0]["bajarildi"], 1)
 
         self.assertTrue(db.vazifani_uchirish(task_id, db_path=self.db_path))
         self.assertFalse(db.vazifani_uchirish(task_id, db_path=self.db_path))

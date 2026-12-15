@@ -30,8 +30,8 @@ def init_db(db_path: Path | str = DEFAULT_DB_PATH) -> None:
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 fan TEXT NOT NULL DEFAULT 'Umumiy',
                 vazifa TEXT NOT NULL,
-                malumot TEXT,
-                bajarilldi INTEGER NOT NULL DEFAULT 0
+                muddat TEXT,
+                bajarildi INTEGER NOT NULL DEFAULT 0
             )
             """
         )
@@ -41,7 +41,7 @@ def init_db(db_path: Path | str = DEFAULT_DB_PATH) -> None:
 def vazifa_qushish(
     vazifa: str,
     fan: str = "Umumiy",
-    malumot: str | None = None,
+    muddat: str | None = None,
     db_path: Path | str = DEFAULT_DB_PATH,
 ) -> int:
     """Yangi uyga vazifani bazaga qo'shadi va uning ID raqamini qaytaradi."""
@@ -50,16 +50,16 @@ def vazifa_qushish(
         raise ValueError("Vazifa matni bo'sh bo'lishi mumkin emas.")
 
     fan_nomi = fan.strip() or "Umumiy"
-    malumot_matni = malumot.strip() if malumot and malumot.strip() else None
+    muddat_matni = muddat.strip() if muddat and muddat.strip() else None
 
     init_db(db_path)
     with get_connection(db_path) as conn:
         cursor = conn.execute(
             """
-            INSERT INTO vazifalar (fan, vazifa, malumot, bajarilldi)
+            INSERT INTO vazifalar (fan, vazifa, muddat, bajarildi)
             VALUES (?, ?, ?, 0)
             """,
-            (fan_nomi, matn, malumot_matni),
+            (fan_nomi, matn, muddat_matni),
         )
         conn.commit()
         return int(cursor.lastrowid)
@@ -71,9 +71,9 @@ def vazifalar_ruyxati(db_path: Path | str = DEFAULT_DB_PATH) -> list[sqlite3.Row
     with get_connection(db_path) as conn:
         rows = conn.execute(
             """
-            SELECT id, fan, vazifa, malumot, bajarilldi
+            SELECT id, fan, vazifa, muddat, bajarildi
             FROM vazifalar
-            ORDER BY bajarilldi ASC, id ASC
+            ORDER BY bajarildi ASC, id ASC
             """
         ).fetchall()
     return rows
@@ -98,16 +98,16 @@ def vazifani_bajarildi_belgilash(
     init_db(db_path)
     with get_connection(db_path) as conn:
         row = conn.execute(
-            "SELECT bajarilldi FROM vazifalar WHERE id = ?",
+            "SELECT bajarildi FROM vazifalar WHERE id = ?",
             (vazifa_id,),
         ).fetchone()
         if row is None:
             return "not_found"
-        if row["bajarilldi"] == 1:
+        if row["bajarildi"] == 1:
             return "already_done"
 
         conn.execute(
-            "UPDATE vazifalar SET bajarilldi = 1 WHERE id = ?",
+            "UPDATE vazifalar SET bajarildi = 1 WHERE id = ?",
             (vazifa_id,),
         )
         conn.commit()

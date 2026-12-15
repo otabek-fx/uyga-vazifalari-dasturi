@@ -36,13 +36,13 @@ def ruyxatni_chiqarish(
         return False
 
     output_fn("\n--- VAZIFALAR RO'YXATI ---")
-    output_fn(f"{'ID':<4} {'Holat':<14} {'Fan':<16} {'Vazifa':<24} {'Malumot'}")
+    output_fn(f"{'ID':<4} {'Holat':<14} {'Fan':<16} {'Vazifa':<24} {'Muddat'}")
     output_fn("-" * 76)
     for row in vazifalar:
-        holat = "[✓] Bajarildi" if row["bajarilldi"] else "[ ] Kutilmoqda"
-        malumot = row["malumot"] or "-"
+        holat = "[✓] Bajarildi" if row["bajarildi"] else "[ ] Kutilmoqda"
+        muddat = row["muddat"] or "-"
         output_fn(
-            f"{row['id']:<4} {holat:<14} {row['fan']:<16} {row['vazifa']:<24} {malumot}"
+            f"{row['id']:<4} {holat:<14} {row['fan']:<16} {row['vazifa']:<24} {muddat}"
         )
     return True
 
@@ -76,8 +76,8 @@ def _qushish_oqimi(
     if not vazifa:
         output_fn("Xato: vazifa matni bo'sh bo'lishi mumkin emas.")
         return
-    malumot = input_fn("Qo'shimcha ma'lumot (ixtiyoriy, Enter bosing): ").strip() or None
-    yangi_id = vazifa_qushish(vazifa=vazifa, fan=fan, malumot=malumot, db_path=db_path)
+    muddat = input_fn("Topshirish muddati (ixtiyoriy, Enter bosing): ").strip() or None
+    yangi_id = vazifa_qushish(vazifa=vazifa, fan=fan, muddat=muddat, db_path=db_path)
     output_fn(f"Vazifa muvaffaqiyatli qo'shildi (ID: {yangi_id}).")
 
 
